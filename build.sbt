@@ -52,12 +52,7 @@ lazy val tests = crossProject(JVMPlatform)
 lazy val testsJVM = tests.jvm
 
 val scalapbScala3Sources = Def.setting(
-  scalaBinaryVersion.value match {
-    case "2.12" =>
-      false
-    case _ =>
-      true
-  }
+  scalaBinaryVersion.value == "3"
 )
 
 val scalapbArgonaut = crossProject(JVMPlatform, JSPlatform, NativePlatform)
@@ -86,8 +81,8 @@ val scalapbArgonaut = crossProject(JVMPlatform, JSPlatform, NativePlatform)
     ),
     libraryDependencies ++= Seq(
       "com.github.scalaprops" %% "scalaprops-shapeless" % "0.6.0" % "test",
-      "com.google.protobuf" % "protobuf-java-util" % "3.25.9" % "test",
-      "com.google.protobuf" % "protobuf-java" % "3.25.9" % "protobuf"
+      "com.google.protobuf" % "protobuf-java-util" % "4.37.0" % "test",
+      "com.google.protobuf" % "protobuf-java" % "4.37.0" % "protobuf"
     )
   )
   .jsSettings(
@@ -176,7 +171,7 @@ lazy val commonSettings = Def.settings(
   ProjectExtra.inConfig(Test)(sbtprotoc.ProtocPlugin.protobufConfigSettings),
   Compile / PB.targets := Nil,
   (Test / PB.protoSources) := Seq(baseDirectory.value.getParentFile / "shared/src/test/protobuf"),
-  scalapbJsonCommonVersion := "0.12.0",
+  scalapbJsonCommonVersion := "0.13.0",
   argonautVersion := "6.3.14",
   libraryDependencies ++= Seq(
     "com.github.scalaprops" %% "scalaprops" % "0.12.1" % "test",
